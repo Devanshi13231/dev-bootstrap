@@ -1,0 +1,553 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SoleX - Premium Sneakers</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --acc: #e63000;
+    --bg: #0d0d0d;
+    --surf: #181818;
+    --card: #1f1f1f;
+    --txt: #f0ece4;
+    --muted: #888;
+    
+    --bdr: #2a2a2a;
+  }
+ 
+  /* Element Selectors */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--txt); font-family: 'DM Sans', sans-serif; overflow-x: hidden; }
+  a { text-decoration: none; color: inherit; transition: all 0.3s; }
+  ul { list-style: none; }
+  h1, h2, h3 { font-family: 'Bebas Neue', cursive; letter-spacing: 0.04em; }
+  p { color: var(--muted); line-height: 1.7; }
+  button { cursor: pointer; font-family: 'DM Sans', sans-serif; }
+ 
+  /* ID Selector - Navbar */
+  #navbar {
+    position: sticky; top: 0; z-index: 999;
+    background: rgba(13,13,13,0.93);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--bdr);
+    padding: 0 2.5rem; height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+ 
+  /* ID Selector - Logo */
+  #logo { font-family: 'Bebas Neue', cursive; font-size: 1.9rem; letter-spacing: 0.08em; }
+  #logo span { color: var(--acc); }
+ 
+  /* Class Selector - nav-links */
+  .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+  .nav-links a {
+    font-size: 0.8rem; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--muted);
+    position: relative; padding-bottom: 4px;
+  }
+ 
+  /* Hover + Transition Effect */
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 0; height: 2px; background: var(--acc); transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--txt); }
+  .nav-links a:hover::after { width: 100%; }
+ 
+  /* Class Selector - nav-btn */
+  .nav-btn {
+    background: var(--acc); color: #fff; border: 2px solid var(--acc);
+    padding: 0.45rem 1.3rem; border-radius: 50px;
+    font-size: 0.78rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.1em; transition: all 0.3s;
+  }
+  .nav-btn:hover { background: transparent; color: var(--acc); box-shadow: 0 0 20px rgba(230,48,0,0.3); }
+ 
+  /* ID Selector - Hero, Flexbox Layout */
+  #hero {
+    min-height: 88vh; display: flex; align-items: center;
+    padding: 3rem 2.5rem; gap: 3rem;
+    background: radial-gradient(ellipse at 70% 50%, rgba(230,48,0,0.08), transparent 65%);
+  }
+  .hero-text { flex: 1; max-width: 540px; }
+ 
+  /* Class Selector - badge */
+  .badge {
+    display: inline-block; background: rgba(230,48,0,0.15); color: var(--acc);
+    border: 1px solid rgba(230,48,0,0.35); padding: 0.3rem 1rem;
+    border-radius: 50px; font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1.2rem;
+  }
+ 
+  h1 { font-size: clamp(56px, 7vw, 92px); line-height: 0.95; margin-bottom: 1rem; }
+  h1 em { display: block; color: var(--acc); font-style: normal; }
+  .hero-text p { font-size: 1rem; max-width: 400px; margin-bottom: 2rem; color: #aaa; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+ 
+  /* Class Selectors - Buttons */
+  .btn-primary {
+    background: var(--acc); color: #fff; border: 2px solid var(--acc);
+    padding: 0.8rem 2rem; border-radius: 50px; font-weight: 700;
+    font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.1em;
+    transition: all 0.3s; box-shadow: 0 4px 20px rgba(230,48,0,0.35);
+  }
+  .btn-primary:hover { background: transparent; color: var(--acc); transform: translateY(-3px); }
+ 
+  .btn-secondary {
+    background: transparent; color: var(--txt); border: 2px solid var(--bdr);
+    padding: 0.8rem 2rem; border-radius: 50px; font-weight: 600;
+    font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.1em; transition: all 0.3s;
+  }
+  .btn-secondary:hover { border-color: var(--txt); transform: translateY(-3px); }
+ 
+  .hero-visual { flex: 1; display: flex; justify-content: center; align-items: center; }
+ 
+  /* Border + Shadow + Position */
+  .shoe-wrap {
+    width: 420px; height: 340px; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #1a0a00, #1a1a2e);
+    border-radius: 28px; border: 1px solid var(--bdr);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(230,48,0,0.1);
+    position: relative; overflow: hidden;
+  }
+  .shoe-wrap::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 65% 50%, rgba(230,48,0,0.15), transparent 65%);
+  }
+  .shoe-emoji {
+    font-size: 9.5rem;
+    filter: drop-shadow(0 20px 40px rgba(230,48,0,0.4));
+    animation: float 3.5s ease-in-out infinite;
+    position: relative; z-index: 1;
+  }
+ 
+  /* Animation / Transition */
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-20px) rotate(-8deg); }
+  }
+ 
+  .stats { display: flex; gap: 2.5rem; margin-top: 2.5rem; padding-top: 1.8rem; border-top: 1px solid var(--bdr); }
+  .stat strong { display: block; font-family: 'Bebas Neue', cursive; font-size: 1.9rem; color: var(--acc); }
+  .stat span { font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+ 
+  /* Marquee / Ticker */
+  .ticker {
+    background: var(--acc); padding: 0.65rem 0; overflow: hidden;
+    border-top: 1px solid rgba(255,255,255,0.1); border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .ticker-track { display: flex; animation: tick 22s linear infinite; white-space: nowrap; }
+  .ticker-track span {
+    font-family: 'Bebas Neue', cursive; font-size: 0.9rem;
+    letter-spacing: 0.22em; color: #fff; padding: 0 2rem;
+    display: inline-flex; align-items: center; gap: 0.8rem;
+  }
+  .ticker-track span::after { content: '•'; opacity: 0.5; }
+  @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+ 
+  /* ID Selector - Featured Section, Grid Layout */
+  #featured { padding: 5rem 2.5rem; max-width: 1260px; margin: 0 auto; }
+ 
+  .sec-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2.5rem; }
+  .sec-label { display: block; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.2em; color: var(--acc); margin-bottom: 0.4rem; }
+  h2 { font-size: clamp(34px, 4vw, 56px); color: var(--txt); }
+ 
+  .view-all {
+    font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--muted); border-bottom: 1px solid transparent; padding-bottom: 2px;
+  }
+  .view-all:hover { color: var(--acc); border-bottom-color: var(--acc); }
+ 
+  /* Grid */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; }
+ 
+  /* Class Selector - product-card */
+  .product-card {
+    background: var(--card); border: 1px solid var(--bdr);
+    border-radius: 16px; overflow: hidden; cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1); position: relative;
+  }
+  /* Hover + Shadow effect */
+  .product-card:hover {
+    transform: translateY(-8px); border-color: rgba(230,48,0,0.35);
+    box-shadow: 0 16px 50px rgba(0,0,0,0.6), 0 0 30px rgba(230,48,0,0.15);
+  }
+ 
+  /* ID Selector - featured big card */
+  #card-big { grid-column: span 2; }
+ 
+  .card-img {
+    height: 210px; background: linear-gradient(135deg, #1a1a1a, #252525);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 6rem; overflow: hidden; transition: transform 0.45s ease;
+  }
+  #card-big .card-img { height: 290px; font-size: 8.5rem; }
+  .product-card:hover .card-img { transform: scale(1.07); }
+ 
+  /* Class Selectors - tags */
+  .tag {
+    position: absolute; top: 0.85rem; left: 0.85rem;
+    font-size: 0.65rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.1em; padding: 0.22rem 0.65rem; border-radius: 50px;
+  }
+  .tag.hot { background: var(--acc); color: #fff; }
+  .tag.new { background: #00c896; color: #003d2c; }
+  .tag.lim { background: #9b59b6; color: #f3d9ff; }
+ 
+  .card-body { padding: 1.3rem; }
+  .brand { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--acc); margin-bottom: 0.3rem; }
+  .card-body h3 { font-family: 'Bebas Neue', cursive; font-size: 1.3rem; margin-bottom: 0.4rem; }
+  #card-big .card-body h3 { font-size: 1.9rem; }
+  .card-body p { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.9rem; }
+ 
+  .swatches { display: flex; gap: 6px; margin-bottom: 0.85rem; }
+  .sw { width: 14px; height: 14px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; transition: all 0.25s; }
+  .sw:hover, .sw.active { border-color: var(--txt); transform: scale(1.25); }
+ 
+  .card-foot { display: flex; align-items: center; justify-content: space-between; }
+  .price { font-family: 'Bebas Neue', cursive; font-size: 1.45rem; color: var(--txt); }
+  .old { font-size: 0.9rem; color: var(--muted); text-decoration: line-through; margin-right: 5px; }
+ 
+  .add-btn {
+    width: 38px; height: 38px; background: var(--acc); border: none;
+    border-radius: 50%; color: #fff; font-size: 1.3rem;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(230,48,0,0.4); transition: all 0.3s;
+  }
+  .add-btn:hover { transform: rotate(90deg) scale(1.12); }
+ 
+  /* ID Selector - Categories, Grid */
+  #categories { background: var(--surf); border-top: 1px solid var(--bdr); padding: 5rem 2.5rem; }
+  .cats-inner { max-width: 1260px; margin: 0 auto; }
+  .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-top: 2.5rem; }
+ 
+  /* Class Selector - cat-card */
+  .cat-card {
+    background: var(--card); border: 1px solid var(--bdr);
+    border-radius: 14px; padding: 2rem 1.5rem; text-align: center;
+    cursor: pointer; transition: all 0.3s;
+  }
+  .cat-card:hover { border-color: rgba(230,48,0,0.4); transform: translateY(-5px); box-shadow: 0 10px 35px rgba(0,0,0,0.5); }
+  .cat-icon { font-size: 2.4rem; margin-bottom: 0.9rem; display: block; }
+  .cat-card h3 { font-family: 'Bebas Neue', cursive; font-size: 1.25rem; margin-bottom: 0.3rem; }
+  .cat-card p { font-size: 0.78rem; margin: 0; }
+ 
+  /* ID Selector - Promo, Position */
+  #promo {
+    padding: 5.5rem 2.5rem; text-align: center;
+    border-top: 1px solid var(--bdr); border-bottom: 1px solid var(--bdr);
+    background: linear-gradient(135deg, #1a0800 0%, #0a0a0a 50%, #0d0015 100%);
+    position: relative; overflow: hidden;
+  }
+  #promo::before {
+    content: ''; position: absolute; top: -40%; left: 50%; transform: translateX(-50%);
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(230,48,0,0.1), transparent 65%); pointer-events: none;
+  }
+  .promo-inner { max-width: 700px; margin: 0 auto; position: relative; z-index: 1; }
+  .promo-inner h2 { font-size: clamp(52px, 8vw, 96px); margin-bottom: 1rem; line-height: 0.95; }
+  .promo-inner h2 span { color: var(--acc); }
+  .promo-inner p { font-size: 1.05rem; margin: 0 auto 2.2rem; max-width: 460px; }
+ 
+  /* ID Selector - Newsletter, Flexbox */
+  #newsletter {
+    padding: 5rem 2.5rem; max-width: 1260px; margin: 0 auto;
+    display: flex; align-items: center; gap: 5rem;
+  }
+  .nl-content { flex: 1; }
+  .nl-content h2 { font-size: clamp(36px, 4vw, 58px); margin-bottom: 0.8rem; }
+  .nl-content h2 span { color: var(--acc); }
+  .nl-right { flex: 1; }
+  .nl-form { display: flex; gap: 0.8rem; }
+ 
+  /* Class Selector - form-input */
+  .form-input {
+    flex: 1; background: var(--card); border: 1px solid var(--bdr);
+    border-radius: 50px; padding: 0.85rem 1.5rem; color: var(--txt);
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; outline: none; transition: all 0.3s;
+  }
+  .form-input::placeholder { color: var(--muted); }
+  .form-input:focus { border-color: var(--acc); box-shadow: 0 0 0 3px rgba(230,48,0,0.12); }
+  .nl-note { font-size: 0.75rem; color: var(--muted); margin-top: 0.7rem; padding-left: 0.5rem; }
+ 
+  /* Footer - element + class selectors */
+  footer { background: var(--surf); border-top: 1px solid var(--bdr); padding: 4rem 2.5rem 2rem; }
+  .footer-inner { max-width: 1260px; margin: 0 auto; }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 2.5rem; }
+  .footer-brand { font-family: 'Bebas Neue', cursive; font-size: 2rem; margin-bottom: 0.8rem; }
+  .footer-brand span { color: var(--acc); }
+  .footer-desc { font-size: 0.83rem; max-width: 250px; }
+  .footer-col h4 { font-family: 'Bebas Neue', cursive; font-size: 1rem; letter-spacing: 0.1em; margin-bottom: 1.2rem; }
+  .footer-col ul li { margin-bottom: 0.6rem; }
+  .footer-col a { font-size: 0.84rem; color: var(--muted); }
+  .footer-col a:hover { color: var(--acc); padding-left: 6px; }
+ 
+  .socials { display: flex; gap: 0.7rem; margin-top: 1.2rem; }
+  .soc {
+    width: 36px; height: 36px; background: var(--card); border: 1px solid var(--bdr);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.3s;
+  }
+  .soc:hover { background: var(--acc); border-color: var(--acc); }
+ 
+  .footer-bottom {
+    border-top: 1px solid var(--bdr); padding-top: 1.2rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p { font-size: 0.78rem; color: var(--muted); margin: 0; }
+</style>
+</head>
+<body>
+ 
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div id="logo">SOLE<span>X</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#featured">Shop</a></li>
+    <li><a href="#categories">Brands</a></li>
+    <li><a href="#promo">Sale</a></li>
+    <li><a href="#newsletter">About</a></li>
+  </ul>
+  <button class="nav-btn">Shop Now</button>
+</nav>
+ 
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <div class="badge">New Drop — SS 2026</div>
+    <h1>MOVE IN <em>STYLE.</em></h1>
+    <p>Premium sneakers crafted for those who refuse to compromise on comfort or culture.</p>
+    <div class="hero-actions">
+      <button class="btn-primary">Explore Collection</button>
+      <button class="btn-secondary">View Lookbook</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>200+</strong><span>Brands</span></div>
+      <div class="stat"><strong>50K+</strong><span>Customers</span></div>
+      <div class="stat"><strong>4.9★</strong><span>Rating</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="shoe-wrap">
+      <div class="shoe-emoji">👟</div>
+    </div>
+  </div>
+</section>
+ 
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span>Free shipping over ₹5000</span><span>New arrivals weekly</span>
+    <span>100% authentic guaranteed</span><span>Easy 30-day returns</span>
+    <span>Members get 20% off</span><span>Limited edition drops</span>
+    <span>Free shipping over ₹5000</span><span>New arrivals weekly</span>
+    <span>100% authentic guaranteed</span><span>Easy 30-day returns</span>
+    <span>Members get 20% off</span><span>Limited edition drops</span>
+  </div>
+</div>
+ 
+<!-- FEATURED PRODUCTS -->
+<section id="featured">
+  <div class="sec-header">
+    <div>
+      <span class="sec-label">Hot Right Now</span>
+      <h2>Featured Kicks</h2>
+    </div>
+    <a href="#" class="view-all">View All →</a>
+  </div>
+  <div class="grid">
+ 
+    <div class="product-card" id="card-big">
+      <span class="tag hot">🔥 Hot Pick</span>
+      <div class="card-img">👟</div>
+      <div class="card-body">
+        <div class="brand">Nike</div>
+        <h3>Air Max Pulse Ultra</h3>
+        <div class="swatches">
+          <div class="sw active" style="background:#fff"></div>
+          <div class="sw" style="background:#e63000"></div>
+          <div class="sw" style="background:#1a1aff"></div>
+          <div class="sw" style="background:#111"></div>
+        </div>
+        <p>Maximum cushioning meets streetwear attitude. The iconic Air unit reimagined for 2026.</p>
+        <div class="card-foot">
+          <div class="price"><span class="old">₹18,999</span>₹14,499</div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="product-card">
+      <span class="tag new">✦ New</span>
+      <div class="card-img">🥿</div>
+      <div class="card-body">
+        <div class="brand">Adidas</div>
+        <h3>Ultraboost 24</h3>
+        <div class="swatches">
+          <div class="sw active" style="background:#111"></div>
+          <div class="sw" style="background:#c0c0c0"></div>
+        </div>
+        <p>Responsive energy return with every stride. Built to perform, styled to impress.</p>
+        <div class="card-foot">
+          <div class="price">₹12,999</div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="product-card">
+      <span class="tag lim">◆ Limited</span>
+      <div class="card-img">🛼</div>
+      <div class="card-body">
+        <div class="brand">New Balance</div>
+        <h3>990v6 Heritage</h3>
+        <div class="swatches">
+          <div class="sw active" style="background:#888"></div>
+          <div class="sw" style="background:#6a3d2b"></div>
+        </div>
+        <p>Classic silhouette, modern comfort. A timeless icon with upgraded cushioning tech.</p>
+        <div class="card-foot">
+          <div class="price">₹16,499</div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="product-card">
+      <span class="tag hot">Sale</span>
+      <div class="card-img">👞</div>
+      <div class="card-body">
+        <div class="brand">Jordan</div>
+        <h3>Air Jordan 4 Retro</h3>
+        <div class="swatches">
+          <div class="sw active" style="background:#e63000"></div>
+          <div class="sw" style="background:#111"></div>
+        </div>
+        <p>Retro legacy in a modern silhouette. OG colourways, fresh for 2026.</p>
+        <div class="card-foot">
+          <div class="price"><span class="old">₹22,999</span>₹17,999</div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="product-card">
+      <span class="tag new">✦ New</span>
+      <div class="card-img">🥾</div>
+      <div class="card-body">
+        <div class="brand">Puma</div>
+        <h3>Suede XL Lux</h3>
+        <div class="swatches">
+          <div class="sw active" style="background:#f5e0c3"></div>
+          <div class="sw" style="background:#222"></div>
+        </div>
+        <p>Butter-soft suede upper with a platform sole. Effortlessly cool.</p>
+        <div class="card-foot">
+          <div class="price">₹9,499</div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+ 
+  </div>
+</section>
+ 
+<!-- CATEGORIES -->
+<section id="categories">
+  <div class="cats-inner">
+    <div class="sec-header">
+      <div>
+        <span class="sec-label">Shop by Vibe</span>
+        <h2>Pick Your Style</h2>
+      </div>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card"><span class="cat-icon">🏃</span><h3>Running</h3><p>142 styles</p></div>
+      <div class="cat-card"><span class="cat-icon">🏀</span><h3>Basketball</h3><p>86 styles</p></div>
+      <div class="cat-card"><span class="cat-icon">🛹</span><h3>Skate</h3><p>64 styles</p></div>
+      <div class="cat-card"><span class="cat-icon">✨</span><h3>Lifestyle</h3><p>210 styles</p></div>
+    </div>
+  </div>
+</section>
+ 
+<!-- PROMO BANNER -->
+<section id="promo">
+  <div class="promo-inner">
+    <span class="sec-label">This Week Only</span>
+    <h2>UP TO <span>40% OFF</span><br>SELECTED STYLES</h2>
+    <p>Don't sleep on it — limited stock. Grab your pair before they're gone.</p>
+    <button class="btn-primary">Shop the Sale</button>
+  </div>
+</section>
+ 
+<!-- NEWSLETTER -->
+<section id="newsletter">
+  <div class="nl-content">
+    <span class="sec-label">Stay in the Loop</span>
+    <h2>GET <span>EARLY</span><br>ACCESS</h2>
+    <p style="margin-top:0.5rem">New drops, exclusive deals and sneaker culture — straight to your inbox.</p>
+  </div>
+  <div class="nl-right">
+    <div class="nl-form">
+      <input type="email" class="form-input" placeholder="Enter your email address">
+      <button class="btn-primary">Subscribe</button>
+    </div>
+    <p class="nl-note">No spam, ever. Unsubscribe anytime.</p>
+  </div>
+</section>
+ 
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">SOLE<span>X</span></div>
+        <p class="footer-desc">Premium kicks for every culture, every court, every street.</p>
+        <div class="socials">
+          <div class="soc">𝕏</div>
+          <div class="soc">in</div>
+          <div class="soc">▶</div>
+          <div class="soc">📸</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Best Sellers</a></li>
+          <li><a href="#">Sale</a></li>
+          <li><a href="#">All Brands</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 SoleX. All rights reserved.</p>
+      <p>Made with ❤ in India 🇮🇳</p>
+    </div>
+  </div>
+</footer>
+ 
+</body>
+</html>
